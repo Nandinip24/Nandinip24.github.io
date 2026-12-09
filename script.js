@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
    1. TYPING TEXT EFFECT IN HERO
    -------------------------------------------------------------------------- */
 const phrases = [
-    "Software Developer & Technology Enthusiast",
+    "Aspiring Software Developer & Full-Stack Engineer",
     "Full Stack Web Developer",
     "Android App Developer",
     "Systems & Backend Engineer"
