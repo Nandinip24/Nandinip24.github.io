@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Data Analytics & Interactive Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <img src="netflixlogo.0.0.1466448626.webp" alt="Netflix Logo" class="brand-logo" onerror="this.style.display='none'">
+      <span class="brand-title">Netflix Analytics Hub</span>
+    </div>
+    
+    <div class="nav-controls">
+      <div class="search-wrapper">
+        <i class="ri-search-line search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, director, or actor...">
+      </div>
+      <button id="exportCsvBtn" class="btn-export">
+        <i class="ri-download-2-line"></i> Export Data
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Category Selection Tabs -->
+    <div class="category-tabs">
+      <button class="tab-btn active" data-type="HINDI"><i class="ri-movie-2-line" style="color:#E50914"></i> 🎥 Hindi Cinema & Shows</button>
+      <button class="tab-btn" data-type="MARATHI"><i class="ri-flag-fill" style="color:#FF9933"></i> 🚩 Marathi Masterpieces</button>
+      <button class="tab-btn" data-type="DESI_ALL"><i class="ri-fire-line" style="color:#FFD700"></i> 🇮🇳 All Hindi & Marathi (1,050+)</button>
+      <button class="tab-btn" data-type="ENGLISH_FEW"><i class="ri-global-line"></i> 🌐 Select Global Hits (Few)</button>
+    </div>
+
+    <!-- KPI Summary Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Catalog Titles</span>
+          <div class="kpi-icon"><i class="ri-film-line"></i></div>
+        </div>
+        <div id="kpiTotalTitles" class="kpi-value">8,807</div>
+        <div class="kpi-subtext">Movies & TV Series</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Movies</span>
+          <div class="kpi-icon"><i class="ri-clapperboard-line"></i></div>
+        </div>
+        <div id="kpiMovies" class="kpi-value">6,131</div>
+        <div id="kpiMoviesPct" class="kpi-subtext">69.6% of library</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">TV Shows</span>
+          <div class="kpi-icon"><i class="ri-tv-line"></i></div>
+        </div>
+        <div id="kpiTvShows" class="kpi-value">2,676</div>
+        <div id="kpiTvShowsPct" class="kpi-subtext">30.4% of library</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Top Genre</span>
+          <div class="kpi-icon"><i class="ri-fire-line"></i></div>
+        </div>
+        <div id="kpiTopGenre" class="kpi-value">Dramas</div>
+        <div id="kpiTopGenreCount" class="kpi-subtext">2,427 titles</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Top Producing Country</span>
+          <div class="kpi-icon"><i class="ri-earth-line"></i></div>
+        </div>
+        <div id="kpiTopCountry" class="kpi-value">United States</div>
+        <div id="kpiTopCountryCount" class="kpi-subtext">3,689 titles</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Release Span</span>
+          <div class="kpi-icon"><i class="ri-calendar-event-line"></i></div>
+        </div>
+        <div id="kpiYearSpan" class="kpi-value">1925 - 2021</div>
+        <div class="kpi-subtext">96 years of content</div>
+      </div>
+    </div>
+
+    <!-- Analytics Charts Grid -->
+    <div class="charts-grid">
+      <!-- Chart 1: Donut Type -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title"><i class="ri-pie-chart-2-line" style="color:var(--accent-red)"></i> Content Type Split</h3>
+        </div>
+        <div class="chart-body">
+          <canvas id="typeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Top 10 Genres -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title"><i class="ri-bar-chart-horizontal-line" style="color:var(--accent-red)"></i> Top 10 Genres</h3>
+        </div>
+        <div class="chart-body">
+          <canvas id="genreChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: Additions Over Time -->
+      <div class="chart-card full-width">
+        <div class="chart-header">
+          <h3 class="chart-title"><i class="ri-line-chart-line" style="color:var(--accent-red)"></i> Content Added to Netflix Over Time (By Year)</h3>
+        </div>
+        <div class="chart-body">
+          <canvas id="timeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 4: Ratings Breakdown -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title"><i class="ri-price-tag-3-line" style="color:var(--accent-red)"></i> Content Maturity Ratings</h3>
+        </div>
+        <div class="chart-body">
+          <canvas id="ratingChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 5: Top Countries -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title"><i class="ri-global-line" style="color:var(--accent-red)"></i> Top Content Producing Countries</h3>
+        </div>
+        <div class="chart-body">
+          <canvas id="countryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Sort Toolbar -->
+    <div class="toolbar">
+      <div class="filter-group">
+        <span class="filter-label">Filters:</span>
+        <select id="typeFilter" class="filter-select">
+          <option value="ALL">All Types</option>
+          <option value="Movie">Movies Only</option>
+          <option value="TV Show">TV Shows Only</option>
+        </select>
+
+        <select id="genreFilter" class="filter-select">
+          <option value="ALL">All Genres</option>
+        </select>
+
+        <select id="ratingFilter" class="filter-select">
+          <option value="ALL">All Ratings</option>
+        </select>
+
+        <select id="countryFilter" class="filter-select">
+          <option value="ALL">All Countries</option>
+        </select>
+
+        <select id="sortSelect" class="filter-select">
+          <option value="newest">Sort: Release (Newest)</option>
+          <option value="oldest">Sort: Release (Oldest)</option>
+          <option value="title_asc">Sort: Title (A-Z)</option>
+          <option value="title_desc">Sort: Title (Z-A)</option>
+        </select>
+      </div>
+
+      <div class="results-count">
+        Showing <strong id="visibleCount">0</strong> of <span id="totalCount">0</span> Titles
+      </div>
+    </div>
+
+    <!-- Catalog Cards Grid -->
+    <div id="catalogGrid" class="catalog-grid">
+      <!-- Dynamically populated by app.js -->
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination">
+      <button id="prevPage" class="btn-page"><i class="ri-arrow-left-s-line"></i> Previous</button>
+      <span id="pageIndicator" class="page-info">Page 1 of 1</span>
+      <button id="nextPage" class="btn-page">Next <i class="ri-arrow-right-s-line"></i></button>
+    </div>
+
+  </div>
+
+  <!-- Title Detail Modal -->
+  <div id="detailModal" class="modal-overlay">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close"><i class="ri-close-line"></i></button>
+      <div id="modalTypeBadge" class="badge-type movie" style="display: inline-block; margin-bottom: 0.75rem;">Movie</div>
+      <h2 id="modalTitle" class="modal-title">Title Header</h2>
+      <div id="modalMeta" class="modal-meta">
+        <span id="modalYear">2021</span> • 
+        <span id="modalRating" class="meta-rating">TV-MA</span> • 
+        <span id="modalDuration">90 min</span>
+      </div>
+      <!-- Interactive Video Player Screen -->
+      <div id="videoPlayerBox" class="video-player-box">
+        <div id="videoScreen" class="video-screen">
+          <div class="video-canvas-overlay">
+            <button id="playerCenterBtn" class="center-play-btn"><i class="ri-play-fill"></i></button>
+            <span id="playerStatusText" style="margin-top:0.75rem; font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:white;">Click to Play Trailer</span>
+          </div>
+        </div>
+        <div class="video-controls-bar">
+          <div id="progressTrack" class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div class="controls-row">
+            <div class="controls-left">
+              <button id="ctrlPlayBtn" class="ctrl-btn"><i class="ri-play-fill"></i></button>
+              <button id="ctrlMuteBtn" class="ctrl-btn"><i class="ri-volume-up-fill"></i></button>
+              <span id="timeDisplay" class="time-display">00:42 / 02:30</span>
+            </div>
+            <div class="controls-right">
+              <div class="audio-selector">
+                <span class="audio-chip active" data-lang="Hindi">Hindi (Original)</span>
+                <span class="audio-chip" data-lang="English">English</span>
+                <span class="audio-chip" data-lang="Tamil">Tamil</span>
+                <span class="audio-chip" data-lang="Telugu">Telugu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Synopsis</div>
+        <div id="modalDescription" class="modal-section-body">Description text...</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Genres</div>
+        <div id="modalGenres" class="genre-tags">
+          <!-- Tag pills -->
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Director</div>
+        <div id="modalDirector" class="modal-section-body">Director name</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Cast</div>
+        <div id="modalCast" class="modal-section-body">Cast members</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Country & Addition Date</div>
+        <div id="modalCountryDate" class="modal-section-body">United States | Added September 25, 2021</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Netflix Data Analytics & Dashboard Suite • Built with HTML, CSS, JavaScript & Chart.js</p>
+  </footer>
+
+  <!-- Application JS -->
+  <script src="app.js"></script>
+</body>
+</html>

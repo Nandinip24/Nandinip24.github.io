@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport & Transit Helplines | Safar Nashik Guide</title>
+  <meta name="description" content="Nashik airport flight schedules, Ozar domestic airport inquiry, Nashik Road railway station 139 helpline, CBS MSRTC bus terminal, and Citilinc electric city buses.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="transit-page">
+
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-om brand-icon"></i>
+        <span>SAFAR<span class="brand-accent">NASHIK</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="temples.html" class="nav-item"><i class="fa-solid fa-gopuram"></i> Temples</a>
+        <a href="food.html" class="nav-item"><i class="fa-solid fa-fire-burner"></i> Misal Trail</a>
+        <a href="hotels.html" class="nav-item"><i class="fa-solid fa-hotel"></i> Hotels & Stay</a>
+        <a href="treks.html" class="nav-item"><i class="fa-solid fa-mountain"></i> Treks & Forts</a>
+        <a href="wineries.html" class="nav-item"><i class="fa-solid fa-wine-glass"></i> Wineries & Heritage</a>
+        <a href="transit.html" class="nav-item active"><i class="fa-solid fa-bus"></i> Transit</a>
+        <a href="javascript:void(0)" onclick="openAiModal()" class="nav-item" style="color:var(--accent-gold);"><i class="fa-solid fa-robot"></i> AI Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="focusSearchInput()" title="Quick Search Spots" style="color:var(--accent-gold); border-color:rgba(245,158,11,0.3);"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button id="theme-toggle-btn" class="icon-btn" title="Switch Theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="index.html#category-portal" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Home Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header Hero Banner -->
+  <section class="section" style="padding-top: 130px; padding-bottom: 40px; background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(20,20,35,0.9)), url('images/airport.jpg') center/cover;">
+    <div class="container text-center">
+      <span class="section-subtitle" style="color:#C084FC;"><i class="fa-solid fa-route"></i> AIR, RAILWAY & BUS HELPLINES</span>
+      <h1 style="font-size: 2.8rem; margin-top:10px;">Transport & Transit Helplines</h1>
+      <p style="color: var(--text-secondary); max-width: 680px; margin: 10px auto 0 auto;">
+        Ozar Airport (ISK), Nashik Road Railway Junction (NK Rail 139), CBS Thakkar Bazaar MSRTC Bus Stands & Citilinc Electric City Buses.
+      </p>
+      <div style="margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Main Home</a>
+        <a href="#transit-section" class="btn btn-primary btn-sm"><i class="fa-solid fa-bus"></i> View Transit Cards Below</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standalone Transit Section -->
+  <section class="section" id="transit-section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="glass-card transit-info-card">
+          <h3><i class="fa-solid fa-route text-gold"></i> Transport & Transit Helplines</h3>
+          <ul class="transit-list">
+            <li>
+              <i class="fa-solid fa-plane"></i>
+              <div style="flex:1;">
+                <strong>Ozar Airport (ISK) — Flight Terminal</strong>
+                <p style="margin-bottom:4px;">15 km from Nashik. Daily commercial flights to Mumbai, Delhi, Pune, Ahmedabad & Hyderabad.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm" onclick="confirmPhoneCall('Ozar Airport (ISK) Desk', '+91 253 230 4000', 'https://www.aai.aero/en/airports/nashik')"><i class="fa-solid fa-phone"></i> +91 253 230 4000</button>
+                  <a href="https://www.aai.aero/en/airports/nashik" target="_blank" class="btn btn-outline btn-sm" style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Ozar+Airport+Nashik" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-train"></i>
+              <div style="flex:1;">
+                <strong>Nashik Road Railway Station (NK)</strong>
+                <p style="margin-bottom:4px;">Central Railway junction connected 24/7 with express trains across India.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm" onclick="confirmPhoneCall('Nashik Road Railway Station Helpline', '139', 'https://www.indianrail.gov.in/')"><i class="fa-solid fa-phone"></i> Rail Helpline 139</button>
+                  <a href="https://www.indianrail.gov.in/" target="_blank" class="btn btn-outline btn-sm" style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Nashik+Road+Railway+Station" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-bus"></i>
+              <div style="flex:1;">
+                <strong>CBS & Thakkar Bazaar MSRTC Terminals</strong>
+                <p style="margin-bottom:4px;">Shivneri Volvo & electric buses connecting Pune, Mumbai, Shirdi, Surat & Aurangabad.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm" onclick="confirmPhoneCall('Central Bus Stand (CBS) MSRTC Desk', '1800 22 1250', 'https://msrtc.maharashtra.gov.in/')"><i class="fa-solid fa-phone"></i> 1800 22 1250 (MSRTC)</button>
+                  <a href="https://msrtc.maharashtra.gov.in/" target="_blank" class="btn btn-outline btn-sm" style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=CBS+Nashik" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-taxi"></i>
+              <div style="flex:1;">
+                <strong>Citilinc City Electric Bus & Cabs</strong>
+                <p style="margin-bottom:4px;">24/7 Uber/Ola cabs, local auto stand & Citilinc electric city bus network.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm" onclick="confirmPhoneCall('Citilinc Electric City Bus Desk', '+91 253 222 2100', '')"><i class="fa-solid fa-phone"></i> Citilinc Desk</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Safar Nashik. Dedicated Transit Page. <a href="index.html" style="color:var(--accent-gold);">Return to Home Page &rarr;</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll Navigation Buttons (Top & Bottom Jump) -->
+  <div class="floating-scroll-controls" id="floating-scroll-controls">
+    <button class="scroll-fab-btn" id="scroll-top-btn" onclick="scrollToTop()" title="Scroll to Top">
+      <i class="fa-solid fa-angles-up"></i>
+    </button>
+    <button class="scroll-fab-btn" id="scroll-bottom-btn" onclick="scrollToBottom()" title="Scroll to Bottom">
+      <i class="fa-solid fa-angles-down"></i>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

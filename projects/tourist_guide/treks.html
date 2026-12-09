@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 Forts & Sahyadri Treks | Safar Nashik Guide</title>
+  <meta name="description" content="Detailed guide to 12 famous forts and treks around Nashik: Harihar Fort (3,676 Ft), Kalsubai Peak (5,400 Ft), Sandhan Valley, AMK Rocks, Anjaneri, and Brahmagiri Hills.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="treks-page">
+
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-om brand-icon"></i>
+        <span>SAFAR<span class="brand-accent">NASHIK</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="temples.html" class="nav-item"><i class="fa-solid fa-gopuram"></i> Temples</a>
+        <a href="food.html" class="nav-item"><i class="fa-solid fa-fire-burner"></i> Misal Trail</a>
+        <a href="hotels.html" class="nav-item"><i class="fa-solid fa-hotel"></i> Hotels & Stay</a>
+        <a href="treks.html" class="nav-item active"><i class="fa-solid fa-mountain"></i> Treks & Forts</a>
+        <a href="wineries.html" class="nav-item"><i class="fa-solid fa-wine-glass"></i> Wineries & Heritage</a>
+        <a href="transit.html" class="nav-item"><i class="fa-solid fa-bus"></i> Transit</a>
+        <a href="javascript:void(0)" onclick="openAiModal()" class="nav-item" style="color:var(--accent-gold);"><i class="fa-solid fa-robot"></i> AI Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="focusSearchInput()" title="Quick Search Spots" style="color:var(--accent-gold); border-color:rgba(245,158,11,0.3);"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button id="theme-toggle-btn" class="icon-btn" title="Switch Theme"><i class="fa-solid fa-moon"></i></button>
+        <a href="index.html#category-portal" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Home Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header Hero Banner -->
+  <section class="section" style="padding-top: 130px; padding-bottom: 40px; background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(12,28,48,0.9)), url('images/harihar.png') center/cover;">
+    <div class="container text-center">
+      <span class="section-subtitle" style="color:#60A5FA;"><i class="fa-solid fa-mountain-sun"></i> SAHYADRI FORTS & ELEVATION SPOTS</span>
+      <h1 style="font-size: 2.8rem; margin-top:10px;">12 Forts & Treks Guide</h1>
+      <p style="color: var(--text-secondary); max-width: 680px; margin: 10px auto 0 auto;">
+        Harihar Fort 80° Stone Stairs (3,676 Ft), Kalsubai Peak (5,400 Ft Highest in Maharashtra), Sandhan Valley Canyon Gorge, AMK Rocks & Anjaneri Hills.
+      </p>
+      <div style="margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Main Home</a>
+        <a href="#treks-grid" class="btn btn-primary btn-sm"><i class="fa-solid fa-person-hiking"></i> View 12 Treks Below</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standalone Treks Grid Section -->
+  <section class="section" id="treks-section">
+    <div class="container">
+      <div class="grid grid-3" id="treks-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Safar Nashik. Dedicated 12 Treks & Forts Page. <a href="index.html" style="color:var(--accent-gold);">Return to Home Page &rarr;</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll Navigation Buttons (Top & Bottom Jump) -->
+  <div class="floating-scroll-controls" id="floating-scroll-controls">
+    <button class="scroll-fab-btn" id="scroll-top-btn" onclick="scrollToTop()" title="Scroll to Top">
+      <i class="fa-solid fa-angles-up"></i>
+    </button>
+    <button class="scroll-fab-btn" id="scroll-bottom-btn" onclick="scrollToBottom()" title="Scroll to Bottom">
+      <i class="fa-solid fa-angles-down"></i>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFAR NASHIK | Official Tourist Guide & AI Travel Assistant</title>
+  <meta name="description"
+    content="Discover Nashik City — India's Wine Capital & Spiritual Hub. Explore Trimbakeshwar Jyotirlinga, Panchavati, Sula Vineyards, Pandavleni Caves, Anjaneri Hill, Sadhana Chulivarchi Misal, hotels, and direct Google Maps navigation.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Leaflet CSS for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <i class="fa-solid fa-om brand-icon"></i>
+        <span>SAFAR<span class="brand-accent">NASHIK</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links">
+        <a href="#hero" class="nav-item active" data-i18n="nav_home"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="transit.html" class="nav-item" style="color:#C084FC; font-weight:700;" data-i18n="nav_transit"><i
+            class="fa-solid fa-bus"></i> Transit Guide</a>
+        <a href="#tour-route" class="nav-item" style="color:var(--accent-gold); font-weight:700;"
+          data-i18n="nav_route"><i class="fa-solid fa-route"></i> Sightseeing Route</a>
+        <a href="#explore" class="nav-item" onclick="filterCategory('spiritual')" data-i18n="nav_temples"><i
+            class="fa-solid fa-gopuram"></i>
+          Temples</a>
+        <a href="#explore" class="nav-item" onclick="filterCategory('food')" data-i18n="nav_misal"><i
+            class="fa-solid fa-fire-burner"></i>
+          Misal Trail</a>
+        <a href="#explore" class="nav-item" onclick="filterCategory('hotel')" data-i18n="nav_hotels"><i
+            class="fa-solid fa-hotel"></i>
+          Hotels</a>
+        <a href="#explore" class="nav-item" onclick="filterCategory('nature')" data-i18n="nav_treks"><i
+            class="fa-solid fa-mountain"></i>
+          Treks</a>
+        <a href="#explore" class="nav-item" onclick="filterCategory('winery')" data-i18n="nav_wineries"><i
+            class="fa-solid fa-wine-glass"></i>
+          Wineries</a>
+        <a href="#map-section" class="nav-item" data-i18n="nav_map"><i class="fa-solid fa-map-location-dot"></i> Map</a>
+        <a href="#ai-assistant" class="nav-item" data-i18n="nav_ai"><i class="fa-solid fa-robot"></i> AI Guide</a>
+        <a href="#explore" class="nav-item" onclick="filterByTag('favorites')"><i class="fa-solid fa-heart"></i> Saved
+          (<span id="fav-count">0</span>)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Quick Search Top Icon -->
+        <button class="icon-btn" onclick="focusSearchInput()" title="Quick Search Spots"
+          style="color:var(--accent-gold); border-color:rgba(245,158,11,0.3);">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="icon-btn" title="Switch Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Settings Modal Button -->
+        <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Preferences">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <button class="btn btn-primary" onclick="openBookingModal()">
+          <i class="fa-solid fa-calendar-check"></i> <span data-i18n="nav_plan_trip">Plan Trip</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu & Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="toggleMobileNav()"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+      <a href="index.html" class="brand-logo" onclick="toggleMobileNav()">
+        <i class="fa-solid fa-om brand-icon"></i> SAFAR NASHIK
+      </a>
+      <button class="modal-close" style="position:static;" onclick="toggleMobileNav()">&times;</button>
+    </div>
+    <a href="#hero" class="nav-item active" onclick="toggleMobileNav()"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="transit.html" class="nav-item" onclick="toggleMobileNav()"><i class="fa-solid fa-bus"
+        style="color:#C084FC;"></i> Transit & Travel Guide</a>
+    <a href="#tour-route" class="nav-item" onclick="toggleMobileNav()"><i class="fa-solid fa-route"
+        style="color:var(--accent-gold);"></i> Sightseeing Route</a>
+    <a href="#explore" class="nav-item" onclick="filterCategory('spiritual'); toggleMobileNav();"><i
+        class="fa-solid fa-gopuram"></i> Temples & Shrines</a>
+    <a href="#explore" class="nav-item" onclick="filterCategory('food'); toggleMobileNav();"><i
+        class="fa-solid fa-fire-burner"></i> Famous Misal Spots</a>
+    <a href="#explore" class="nav-item" onclick="filterCategory('hotel'); toggleMobileNav();"><i
+        class="fa-solid fa-hotel"></i> Hotels & Stay</a>
+    <a href="#explore" class="nav-item" onclick="filterCategory('nature'); toggleMobileNav();"><i
+        class="fa-solid fa-mountain"></i> Treks & Forts</a>
+    <a href="#explore" class="nav-item" onclick="filterCategory('winery'); toggleMobileNav();"><i
+        class="fa-solid fa-wine-glass"></i> Wineries & Attractions</a>
+    <a href="#map-section" class="nav-item" onclick="toggleMobileNav()"><i class="fa-solid fa-map-location-dot"></i>
+      Interactive Map</a>
+    <a href="#ai-assistant" class="nav-item" onclick="toggleMobileNav()"><i class="fa-solid fa-robot"></i> Nashik AI
+      Guide</a>
+    <a href="#explore" class="nav-item" onclick="toggleMobileNav(); filterByTag('favorites');"><i
+        class="fa-solid fa-heart"></i> Saved Spots</a>
+    <a href="javascript:void(0)" class="nav-item" onclick="openSettingsModal(); toggleMobileNav();"><i
+        class="fa-solid fa-gear"></i> Settings & Preferences</a>
+    <a href="javascript:void(0)" class="nav-item" onclick="logoutUser()" style="color:#EF4444; font-weight:700;"><i
+        class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in" data-i18n="hero_badge">
+        <i class="fa-solid fa-wine-glass-empty"></i> Wine Capital & Spiritual Hub of Maharashtra
+      </div>
+      <h1 class="hero-title animate-fade-in-up" data-i18n="hero_title">Discover Sacred Nashik</h1>
+      <p class="hero-subtitle animate-fade-in-up" data-i18n="hero_subtitle">
+        Home to the 12th Jyotirlinga Trimbakeshwar, Panchavati & Ramkund Ghats, Sula Vineyards, 1st BCE Pandavleni
+        Caves, Hanuman Birthplace Anjaneri, and legendary Chulivarchi Misal.
+      </p>
+
+      <!-- Search & Quick Filters -->
+      <div class="search-box animate-fade-in-up">
+        <div class="input-group">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search Grape Embassy, Sadhana, Ambika, Sula, Trimbak..."
+            data-i18n-placeholder="hero_search_placeholder" oninput="handleSearchInput(this.value)"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); executeSearch(); }">
+          <button class="clear-search-btn" id="clear-search" onclick="clearSearch()"
+            style="display:none;">&times;</button>
+        </div>
+
+        <button class="btn btn-gradient search-btn" onclick="executeSearch()">
+          <i class="fa-solid fa-compass"></i> <span data-i18n="hero_search_btn">Search Spots</span>
+        </button>
+      </div>
+
+      <!-- Quick Tag Chips -->
+      <div class="quick-tags animate-fade-in">
+        <span class="tag-title">Popular:</span>
+        <button class="tag-chip" onclick="filterByTag('spiritual')"><i class="fa-solid fa-gopuram"></i>
+          Trimbakeshwar</button>
+        <button class="tag-chip" onclick="filterByTag('winery')"><i class="fa-solid fa-wine-bottle"></i> Sula
+          Vineyards</button>
+        <button class="tag-chip" onclick="filterByTag('food')"><i class="fa-solid fa-fire-burner"></i> Chulivarchi
+          Misal</button>
+        <button class="tag-chip" onclick="filterByTag('heritage')"><i class="fa-solid fa-monument"></i> Pandavleni
+          Caves</button>
+        <button class="tag-chip" onclick="filterByTag('nature')"><i class="fa-solid fa-mountain"></i> Anjaneri
+          Hill</button>
+      </div>
+    </div>
+
+    <!-- Live Quick Stats Counter Banner -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <h3 id="stat-spots">30+</h3>
+        <p>Verified Spots</p>
+      </div>
+      <div class="stat-item">
+        <h3>12th</h3>
+        <p>Jyotirlinga Shrine</p>
+      </div>
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Vineyards & Wineries</p>
+      </div>
+      <div class="stat-item">
+        <h3>2,000+ Yrs</h3>
+        <p>Heritage & Culture</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0. CATEGORY SELECTION HUB / PORTAL -->
+  <section class="section bg-card-dark" id="category-portal" style="padding-top: 60px; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header text-center" style="margin-bottom: 35px;">
+        <span class="section-subtitle" data-i18n="cat_subtitle_badge"><i class="fa-solid fa-layer-group text-gold"></i>
+          TOURIST PREFERENCE PORTAL</span>
+        <h2 class="section-title" data-i18n="cat_title">Select What You Want To Explore</h2>
+        <p style="color: var(--text-secondary); max-width: 680px; margin: 10px auto 0 auto;" data-i18n="cat_subtitle">
+          Click any category below to jump directly to dedicated curated sections with detailed information, direct
+          directions, maps, website links & phone helplines.
+        </p>
+      </div>
+
+      <div class="grid grid-3" style="gap: 24px;">
+        <!-- Card 1: Temples -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/trimbak.jpg" alt="Temples & Pilgrimage" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(245, 158, 11, 0.25); color: var(--accent-gold);">
+            <i class="fa-solid fa-gopuram"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(245, 158, 11, 0.2); color: var(--accent-gold); border:1px solid rgba(245,158,11,0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-star"></i> 5 Sacred Shrines
+            </span>
+            <h3 data-i18n="cat_temples_title">Temples & Pilgrimage</h3>
+            <p data-i18n="cat_temples_desc">12th Jyotirlinga Trimbakeshwar, Panchavati, Ramkund Bathing Ghats & Kalaram
+              Temple.</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="temples.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-right"></i> Open
+                Page</a>
+              <a href="#explore" onclick="filterCategory('spiritual')" class="btn btn-outline btn-sm"><i
+                  class="fa-solid fa-angles-down"></i> Quick Scroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Misal Trail -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/grape_embassy.png" alt="Misal & Culinary Trail" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(239, 68, 68, 0.25); color: #EF4444;">
+            <i class="fa-solid fa-fire-burner"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(239, 68, 68, 0.2); color: #F87171; border:1px solid rgba(239, 68, 68, 0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-utensils"></i> 10 Famous Misal Spots
+            </span>
+            <h3 data-i18n="cat_food_title">Misal & Culinary Trail</h3>
+            <p data-i18n="cat_food_desc">Grape Embassy Misal, Sadhana Chulivarchi, Ambika Kala Masala & local food
+              joints.</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="food.html" class="btn btn-primary btn-sm" style="background:#EF4444; border-color:#EF4444;"><i
+                  class="fa-solid fa-arrow-right"></i> Open Page</a>
+              <a href="#explore" onclick="filterCategory('food')" class="btn btn-outline btn-sm"><i
+                  class="fa-solid fa-angles-down"></i> Quick Scroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Hotels & Stay -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/gateway.jpg" alt="Hotels, Resorts & Stay" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(16, 185, 129, 0.25); color: #10B981;">
+            <i class="fa-solid fa-hotel"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(16, 185, 129, 0.2); color: #34D399; border:1px solid rgba(16, 185, 129, 0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-bed"></i> 7 Luxury & Budget Stays
+            </span>
+            <h3 data-i18n="cat_hotels_title">Hotels, Resorts & Stay</h3>
+            <p data-i18n="cat_hotels_desc">Taj Gateway 5-Star, Radisson Blu, Express Inn, Marriott & Pilgrimage family
+              stays.</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="hotels.html" class="btn btn-primary btn-sm" style="background:#10B981; border-color:#10B981;"><i
+                  class="fa-solid fa-arrow-right"></i> Open Page</a>
+              <a href="#explore" onclick="filterCategory('hotel')" class="btn btn-outline btn-sm"><i
+                  class="fa-solid fa-angles-down"></i> Quick Scroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Treks & Forts -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/harihar.png" alt="Forts & Sahyadri Treks" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(59, 130, 246, 0.25); color: #3B82F6;">
+            <i class="fa-solid fa-mountain-sun"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(59, 130, 246, 0.2); color: #60A5FA; border:1px solid rgba(59, 130, 246, 0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-person-hiking"></i> 12 Forts & Heights
+            </span>
+            <h3 data-i18n="cat_treks_title">Forts & Sahyadri Treks</h3>
+            <p data-i18n="cat_treks_desc">Harihar 80° Rock Stairs, Kalsubai (Highest Peak), Sandhan Valley Gorge &
+              Anjaneri.</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="treks.html" class="btn btn-primary btn-sm" style="background:#3B82F6; border-color:#3B82F6;"><i
+                  class="fa-solid fa-arrow-right"></i> Open Page</a>
+              <a href="#explore" onclick="filterCategory('nature')" class="btn btn-outline btn-sm"><i
+                  class="fa-solid fa-angles-down"></i> Quick Scroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Wineries & Heritage -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/sula.jpg" alt="Wineries & Heritage" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(159, 18, 57, 0.25); color: #F43F5E;">
+            <i class="fa-solid fa-wine-glass"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(159, 18, 57, 0.2); color: #FB7185; border:1px solid rgba(159, 18, 57, 0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-landmark"></i> Wine & Culture
+            </span>
+            <h3 data-i18n="cat_wineries_title">Wineries & Heritage</h3>
+            <p data-i18n="cat_wineries_desc">Sula Vineyards, 1st BCE Pandavleni Caves, Asia Coin Museum & Zonkers Park.
+            </p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="wineries.html" class="btn btn-primary btn-sm"
+                style="background:#9F1239; border-color:#9F1239;"><i class="fa-solid fa-arrow-right"></i> Open Page</a>
+              <a href="#explore" onclick="filterCategory('winery')" class="btn btn-outline btn-sm"><i
+                  class="fa-solid fa-angles-down"></i> Quick Scroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Transport & Transit -->
+        <div class="glass-card category-hub-card animate-fade-in">
+          <div class="hub-card-image-wrapper">
+            <img src="images/airport.jpg" alt="Transit & Helplines" class="hub-card-img">
+          </div>
+          <div class="hub-icon-box" style="background: rgba(168, 85, 247, 0.25); color: #A855F7;">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <div class="hub-card-content">
+            <span class="badge-pill"
+              style="background: rgba(168, 85, 247, 0.2); color: #C084FC; border:1px solid rgba(168, 85, 247, 0.3); font-size:0.75rem; padding:3px 10px; border-radius:12px;">
+              <i class="fa-solid fa-route"></i> Air, Rail & Bus
+            </span>
+            <h3 data-i18n="cat_transit_title">Transit & Helplines</h3>
+            <p data-i18n="cat_transit_desc">Ozar Airport (ISK), Railway Junction (NK), CBS MSRTC & Citilinc Cabs.</p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <a href="transit.html" class="btn btn-primary btn-sm" style="background:#A855F7; border-color:#A855F7;"><i
+                  class="fa-solid fa-arrow-right"></i> Open Page</a>
+              <a href="#travel-guide" class="btn btn-outline btn-sm"><i class="fa-solid fa-angles-down"></i> Quick
+                Scroll</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- NASHIK ULTIMATE TOURIST ROAD TRIP ROUTE SECTION -->
+  <section class="section route-section" id="tour-route">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle" data-i18n="route_subtitle"><i class="fa-solid fa-route"></i> SEQUENTIAL
+          SIGHTSEEING TRAIL</span>
+        <h2 class="section-title" data-i18n="route_title">Nashik All Spots Sequential Route</h2>
+        <p style="color: var(--text-secondary); max-width: 720px; margin: 10px auto 0 auto;" data-i18n="route_desc">
+          Follow our 100% sequential road trip route connecting all top-rated temples, wineries, misal joints, lakes,
+          forts & heritage caves across Nashik in geographical travel order!
+        </p>
+
+        <!-- Toggle Collapse/Expand Button -->
+        <button class="btn btn-outline btn-sm" onclick="toggleRouteSectionVisibility()" id="route-toggle-btn"
+          style="margin-top: 14px; border-color: var(--accent-gold); color: var(--accent-gold);">
+          <i class="fa-solid fa-eye-slash"></i> Hide / Show Route View
+        </button>
+
+        <!-- Route Filter Preset Tabs -->
+        <div class="filter-tabs" style="margin-top: 20px;">
+          <button class="filter-tab active" onclick="switchRoutePreset('all', this)" data-i18n="route_tab_all"><i
+              class="fa-solid fa-car"></i>
+            Full Sequential Route (10 Stops)</button>
+          <button class="filter-tab" onclick="switchRoutePreset('spiritual', this)" data-i18n="route_tab_spiritual"><i
+              class="fa-solid fa-gopuram"></i>
+            Spiritual Pilgrimage Route</button>
+          <button class="filter-tab" onclick="switchRoutePreset('winery', this)" data-i18n="route_tab_winery"><i
+              class="fa-solid fa-wine-glass"></i>
+            Wine & Lake Trail</button>
+        </div>
+      </div>
+
+      <!-- Winding Road Timeline Container -->
+      <div class="road-timeline-container">
+        <!-- SVG Winding Road Line Background -->
+        <div class="road-path-line"></div>
+
+        <!-- Route Stop 1: Trimbakeshwar Shiva Temple -->
+        <div class="route-stop-card stop-right animate-fade-in" data-route="all spiritual">
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"><i class="fa-solid fa-flag-checkered"></i> STOP 1 • START POINT (WEST)</span>
+            <h3>Trimbakeshwar Shiva Temple</h3>
+            <p>Ancient 12th Jyotirlinga temple at the source of holy Godavari River at the foot of Brahmagiri Hills.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 2 Hours</span>
+              <span><i class="fa-solid fa-ticket"></i> Entry: Free (VIP Darshan Pass ₹200)</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('trimbakeshwar')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Trimbakeshwar+Temple+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+          <div class="route-stop-node">1</div>
+          <div class="route-card-img-wrapper">
+            <img src="images/trimbak.jpg" alt="Trimbakeshwar" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 1 -> 2 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 1 → 2:</strong> Trimbakeshwar to
+            Anjaneri Fort</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>7.2 km</strong> (NH 848 Highway)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>12 mins</strong> drive</span>
+            <span><i class="fa-solid fa-taxi"></i> Auto ~₹100–150</span>
+            <a href="https://www.google.com/maps/dir/Trimbakeshwar+Temple,+Nashik/Anjaneri+Fort,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 1 → 2</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 2: Anjaneri Hills -->
+        <div class="route-stop-card stop-left animate-fade-in" data-route="all nature">
+          <div class="route-card-img-wrapper">
+            <img src="images/anjineri.jpg" alt="Anjaneri Fort" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+          <div class="route-stop-node">2</div>
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(59,130,246,0.2); color:#60A5FA; border-color:#3B82F6;"><i
+                class="fa-solid fa-car"></i> STOP 2 • 7.2 KM FROM STOP 1</span>
+            <h3>Anjaneri Fort & Hanuman Birthplace</h3>
+            <p>Sacred mountain birthplace of Lord Hanuman featuring ancient cave temples & a heart-shaped lake.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 2.5 Hours</span>
+              <span><i class="fa-solid fa-person-hiking"></i> Moderate Trek (4,264 ft elevation)</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('anjineri')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Anjaneri+Fort+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 2 -> 3 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 2 → 3:</strong> Anjaneri to Sula
+            Vineyards</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>15.4 km</strong> (Gangapur Road)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>22 mins</strong> drive</span>
+            <span><i class="fa-solid fa-taxi"></i> Cab ~₹250–350</span>
+            <a href="https://www.google.com/maps/dir/Anjaneri+Fort,+Nashik/Sula+Vineyards,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 2 → 3</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 3: Sula Vineyards -->
+        <div class="route-stop-card stop-right animate-fade-in" data-route="all winery">
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag" style="background:rgba(159,18,57,0.2); color:#FB7185; border-color:#F43F5E;"><i
+                class="fa-solid fa-car"></i> STOP 3 • 15.4 KM FROM STOP 2</span>
+            <h3>Sula Vineyards & Tasting Room</h3>
+            <p>India's premier wine destination with vineyard guided tours, wine tasting lounge & sunset rooftop views.
+            </p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 2.5 Hours</span>
+              <span><i class="fa-solid fa-wine-glass"></i> Wine Tasting Pass: ~₹400</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('sula')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Sula+Vineyards+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+          <div class="route-stop-node">3</div>
+          <div class="route-card-img-wrapper">
+            <img src="images/sula.jpg" alt="Sula Vineyards" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 3 -> 4 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 3 → 4:</strong> Sula to Sadhana
+            Misal</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>3.8 km</strong> (Bardan Phata)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>7 mins</strong> drive</span>
+            <span><i class="fa-solid fa-utensils"></i> Food Stop</span>
+            <a href="https://www.google.com/maps/dir/Sula+Vineyards,+Nashik/Sadhana+Misal,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 3 → 4</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 4: Sadhana Misal -->
+        <div class="route-stop-card stop-left animate-fade-in" data-route="all food">
+          <div class="route-card-img-wrapper">
+            <img src="images/sadna.jpg" alt="Sadhana Misal" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+          <div class="route-stop-node">4</div>
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag" style="background:rgba(239,68,68,0.2); color:#F87171; border-color:#EF4444;"><i
+                class="fa-solid fa-car"></i> STOP 4 • 3.8 KM FROM STOP 3</span>
+            <h3>Sadhana Chulivarchi Misal</h3>
+            <p>Iconic wood-fire cooked Maharashtrian Misal served with Jawar Bhakri, Gulab Jamun & Solkadhi.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1 Hour</span>
+              <span><i class="fa-solid fa-utensils"></i> Price: ~₹120 / plate</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('sadna')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Sadhana+Misal+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 4 -> 5 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 4 → 5:</strong> Sadhana Misal to
+            Gangapur Dam</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>5.5 km</strong> (Dam Road)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>10 mins</strong> drive</span>
+            <span><i class="fa-solid fa-ship"></i> Watersports Stop</span>
+            <a href="https://www.google.com/maps/dir/Sadhana+Misal,+Nashik/Gangapur+Dam,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 4 → 5</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 5: Gangapur Dam -->
+        <div class="route-stop-card stop-right animate-fade-in" data-route="all winery">
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(59,130,246,0.2); color:#60A5FA; border-color:#3B82F6;"><i
+                class="fa-solid fa-car"></i> STOP 5 • 5.5 KM FROM STOP 4</span>
+            <h3>Gangapur Dam & MTDC Boat Club</h3>
+            <p>Scenic earthfill dam reservoir on River Godavari offering watersports, speedboats & lakefront gardens.
+            </p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1.5 Hours</span>
+              <span><i class="fa-solid fa-ship"></i> Watersports Pass: ~₹300</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('gangapur')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Gangapur+Dam+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+          <div class="route-stop-node">5</div>
+          <div class="route-card-img-wrapper">
+            <img src="images/ganga.jpg" alt="Gangapur Dam" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 5 -> 6 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 5 → 6:</strong> Gangapur Dam to
+            Someshwar Temple</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>4.8 km</strong> (Waterfall Road)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>9 mins</strong> drive</span>
+            <span><i class="fa-solid fa-water"></i> Waterfall Stop</span>
+            <a href="https://www.google.com/maps/dir/Gangapur+Dam,+Nashik/Someshwar+Temple,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 5 → 6</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 6: Someshwar Temple -->
+        <div class="route-stop-card stop-left animate-fade-in" data-route="all spiritual">
+          <div class="route-card-img-wrapper">
+            <img src="images/some.jpg" alt="Someshwar Temple" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+          <div class="route-stop-node">6</div>
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(245,158,11,0.2); color:#FBBF24; border-color:#F59E0B;"><i
+                class="fa-solid fa-car"></i> STOP 6 • 4.8 KM FROM STOP 5</span>
+            <h3>Someshwar Shiva Temple & Waterfall</h3>
+            <p>Ancient Shiva temple situated on the banks of River Godavari surrounded by greenery & Dudhsagar
+              waterfall.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1 Hour</span>
+              <span><i class="fa-solid fa-gopuram"></i> Entry: Free</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('someshwar')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Someshwar+Temple+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 6 -> 7 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 6 → 7:</strong> Someshwar to
+            Kalaram Mandir</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>8.1 km</strong> (Panchavati Road)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>16 mins</strong> drive</span>
+            <span><i class="fa-solid fa-bus"></i> Citilinc Bus #5</span>
+            <a href="https://www.google.com/maps/dir/Someshwar+Temple,+Nashik/Kalaram+Mandir,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 6 → 7</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 7: Kalaram Mandir -->
+        <div class="route-stop-card stop-right animate-fade-in" data-route="all spiritual">
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(245,158,11,0.2); color:#FBBF24; border-color:#F59E0B;"><i
+                class="fa-solid fa-car"></i> STOP 7 • 8.1 KM FROM STOP 6</span>
+            <h3>Kalaram Mandir & Sita Gufa</h3>
+            <p>Historic 1788 black-stone Lord Rama temple in Panchavati where Lord Rama spent exile with Sita &
+              Lakshmana.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1.5 Hours</span>
+              <span><i class="fa-solid fa-place-of-worship"></i> Panchavati Heritage Site</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('kalaram')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kalaram+Mandir+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+          <div class="route-stop-node">7</div>
+          <div class="route-card-img-wrapper">
+            <img src="images/kalaram.jpg" alt="Kalaram Mandir" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 7 -> 8 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 7 → 8:</strong> Kalaram Temple to
+            Ramkund Ghats</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-person-walking"></i> <strong>450 m</strong> walk</span>
+            <span><i class="fa-solid fa-clock"></i> <strong>5 mins</strong> walk via Sita Gufa Alley</span>
+            <span><i class="fa-solid fa-fire"></i> 7 PM Aarti</span>
+            <a href="https://www.google.com/maps/dir/Kalaram+Mandir,+Nashik/Ramkund,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 7 → 8</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 8: Ramkund Ghats -->
+        <div class="route-stop-card stop-left animate-fade-in" data-route="all spiritual">
+          <div class="route-card-img-wrapper">
+            <img src="images/ramkund.jpg" alt="Ramkund Ghats" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+          <div class="route-stop-node">8</div>
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(245,158,11,0.2); color:#FBBF24; border-color:#F59E0B;"><i
+                class="fa-solid fa-person-walking"></i> STOP 8 • 450M WALK FROM STOP 7</span>
+            <h3>Ramkund & Godavari Bathing Ghats</h3>
+            <p>Sacred bathing ghat in the Godavari river, Kumbh Mela epicenter, and site of the grand 7:00 PM Godavari
+              Aarti.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1.5 Hours</span>
+              <span><i class="fa-solid fa-fire"></i> Evening Aarti: 7:00 PM Daily</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('ramkund')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ramkund+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 8 -> 9 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 8 → 9:</strong> Ramkund Ghats to
+            Pandavleni Caves</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>10.2 km</strong> (NH 160 Highway)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>18 mins</strong> drive</span>
+            <span><i class="fa-solid fa-taxi"></i> Auto/Cab ~₹180</span>
+            <a href="https://www.google.com/maps/dir/Ramkund,+Nashik/Pandavleni+Caves,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 8 → 9</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 9: Pandavleni Caves -->
+        <div class="route-stop-card stop-right animate-fade-in" data-route="all heritage">
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(16,185,129,0.2); color:#34D399; border-color:#10B981;"><i
+                class="fa-solid fa-car"></i> STOP 9 • 10.2 KM FROM STOP 8</span>
+            <h3>Pandavleni Buddhist Caves</h3>
+            <p>2,000-year-old rock-cut Hinayana Buddhist cave complex with ancient carvings & panoramic city view.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 2 Hours</span>
+              <span><i class="fa-solid fa-ticket"></i> Entry Fee: ₹25</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('pandavleni')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Pandavleni+Caves+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+          <div class="route-stop-node">9</div>
+          <div class="route-card-img-wrapper">
+            <img src="images/pandavleni.jpg" alt="Pandavleni Caves" class="route-img"
+              onerror="this.src='images/na.jpg'">
+          </div>
+        </div>
+
+        <!-- Inter-Stop Transit Connector Leg 9 -> 10 -->
+        <div class="transit-leg-banner">
+          <div class="transit-leg-pill"><i class="fa-solid fa-route"></i> <strong>LEG 9 → 10:</strong> Pandavleni to
+            Muktidham & Railway Junction</div>
+          <div class="transit-leg-details">
+            <span><i class="fa-solid fa-road"></i> <strong>7.8 km</strong> (Nashik Road Flyover)</span>
+            <span><i class="fa-solid fa-car"></i> <strong>15 mins</strong> drive</span>
+            <span><i class="fa-solid fa-train"></i> NK Railway 139</span>
+            <a href="https://www.google.com/maps/dir/Pandavleni+Caves,+Nashik/Muktidham+Temple,+Nashik" target="_blank"
+              class="transit-nav-link"><i class="fa-solid fa-diamond-turn-right"></i> Navigate Leg 9 → 10</a>
+          </div>
+        </div>
+
+        <!-- Route Stop 10: Muktidham Temple -->
+        <div class="route-stop-card stop-left animate-fade-in" data-route="all spiritual">
+          <div class="route-card-img-wrapper">
+            <img src="images/muktidham.jpg" alt="Muktidham Temple" class="route-img" onerror="this.src='images/na.jpg'">
+          </div>
+          <div class="route-stop-node">10</div>
+          <div class="route-card-content glass-card">
+            <span class="route-step-tag"
+              style="background:rgba(168,85,247,0.2); color:#C084FC; border-color:#A855F7;"><i
+                class="fa-solid fa-flag-checkered"></i> STOP 10 • 7.8 KM FROM STOP 9 (FINAL DEPARTURE HUB)</span>
+            <h3>Muktidham Temple & Railway Junction</h3>
+            <p>Pure white Makrana marble temple replicating 12 Jyotirlingas, situated 2 km from Nashik Road Railway
+              Station.</p>
+            <div class="route-meta">
+              <span><i class="fa-solid fa-clock"></i> Recommended: 1 Hour</span>
+              <span><i class="fa-solid fa-train"></i> Near Nashik Road Station (NK 139)</span>
+            </div>
+            <div class="route-actions">
+              <button class="btn btn-primary btn-sm" onclick="openSpotDetails('muktidham')"><i
+                  class="fa-solid fa-circle-info"></i> Info</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Muktidham+Temple+Nashik" target="_blank"
+                class="btn btn-outline btn-sm"><i class="fa-solid fa-diamond-turn-right"></i> Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Explore & Search Section (All Spots) -->
+  <section class="section" id="explore">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle" data-i18n="explore_subtitle"><i class="fa-solid fa-compass"></i> ALL DESTINATIONS
+          & SEARCH</span>
+        <h2 class="section-title" data-i18n="explore_title">Explore All Nashik Spots</h2>
+        <p style="color: var(--text-secondary); max-width: 650px; margin: 10px auto 0 auto;">
+          Filter through 30+ top-rated temples, wineries, misal spots, forts, luxury stays & transport hubs across
+          Nashik district.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" id="filter-tabs" style="margin-top: 24px;">
+          <button class="filter-tab active" data-category="all" onclick="filterCategory('all', this)"
+            data-i18n="explore_tab_all">
+            <i class="fa-solid fa-border-all"></i> All Spots (30+)
+          </button>
+          <button class="filter-tab" data-category="spiritual" onclick="filterCategory('spiritual', this)"
+            data-i18n="explore_tab_spiritual">
+            <i class="fa-solid fa-gopuram"></i> Spiritual & Temples
+          </button>
+          <button class="filter-tab" data-category="winery" onclick="filterCategory('winery', this)"
+            data-i18n="explore_tab_winery">
+            <i class="fa-solid fa-wine-glass"></i> Wineries
+          </button>
+          <button class="filter-tab" data-category="heritage" onclick="filterCategory('heritage', this)"
+            data-i18n="explore_tab_heritage">
+            <i class="fa-solid fa-landmark"></i> Caves & Heritage
+          </button>
+          <button class="filter-tab" data-category="nature" onclick="filterCategory('nature', this)"
+            data-i18n="explore_tab_nature">
+            <i class="fa-solid fa-mountain"></i> Treks & Forts
+          </button>
+          <button class="filter-tab" data-category="food" onclick="filterCategory('food', this)"
+            data-i18n="explore_tab_food">
+            <i class="fa-solid fa-utensils"></i> Misal & Food
+          </button>
+          <button class="filter-tab" data-category="hotel" onclick="filterCategory('hotel', this)"
+            data-i18n="explore_tab_hotel">
+            <i class="fa-solid fa-hotel"></i> Hotels & Stay
+          </button>
+          <button class="filter-tab" data-category="transit" onclick="filterCategory('transit', this)"
+            data-i18n="explore_tab_transit">
+            <i class="fa-solid fa-bus"></i> Transit Hubs
+          </button>
+        </div>
+
+        <!-- Budget Tier Filter Bar -->
+        <div class="budget-filter-bar"
+          style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap;">
+          <span style="font-size:0.83rem; color:var(--text-secondary); font-weight:700;"><i
+              class="fa-solid fa-wallet"></i> Filter by Budget:</span>
+          <button class="filter-tab budget-tab active" onclick="filterByBudget('all', this)"><i
+              class="fa-solid fa-coins"></i> All Budgets</button>
+          <button class="filter-tab budget-tab" onclick="filterByBudget('budget', this)"
+            style="border-color:#10B981; color:#34D399;"><i class="fa-solid fa-piggy-bank"></i> 💰 Budget (Under
+            ₹1,500)</button>
+          <button class="filter-tab budget-tab" onclick="filterByBudget('midrange', this)"
+            style="border-color:var(--accent-gold); color:var(--accent-gold);"><i
+              class="fa-solid fa-money-bill-wave"></i> 💵 Mid-Range (₹1,500 - ₹4,500)</button>
+          <button class="filter-tab budget-tab" onclick="filterByBudget('luxury', this)"
+            style="border-color:#C084FC; color:#C084FC;"><i class="fa-solid fa-crown"></i> 👑 Luxury (₹4,500+)</button>
+        </div>
+      </div>
+
+      <!-- Active Search Status Indicator -->
+      <div id="search-status" class="search-status-bar"
+        style="display: none; justify-content: center; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <span>Showing results for "<strong id="search-keyword"></strong>"</span>
+        <button onclick="clearSearch()" class="btn btn-sm btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset
+          Filter</button>
+      </div>
+
+      <!-- Destinations Grid -->
+      <div class="grid grid-3" id="destinations-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Leaflet Map Section -->
+  <section class="section map-section-bg" id="map-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle" data-i18n="map_subtitle"><i class="fa-solid fa-map"></i> INTERACTIVE MAP</span>
+        <h2 class="section-title" data-i18n="map_title">Explore Nashik Landmarks on Map</h2>
+        <p style="color: var(--text-secondary); max-width: 650px; margin: 10px auto 0 auto;" data-i18n="map_desc">
+          Click on any marker to view details, get direct 1-click Google Maps directions, or listen to the audio guide
+          narration.
+        </p>
+      </div>
+
+      <div class="map-wrapper">
+        <div id="nashik-leaflet-map" class="leaflet-map-container"></div>
+        <div class="map-overlay-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px;">
+            <h4 style="margin:0;"><i class="fa-solid fa-map-location-dot"></i> Interactive Map</h4>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm btn-outline map-layer-btn active" onclick="setMapLayerType('street', this)"
+                title="Street Map View"><i class="fa-solid fa-map"></i> Street</button>
+              <button class="btn btn-sm btn-outline map-layer-btn" onclick="setMapLayerType('satellite', this)"
+                title="Satellite Terrain View"><i class="fa-solid fa-earth-asia"></i> Satellite</button>
+            </div>
+          </div>
+
+          <div class="map-filter-buttons" style="margin-bottom:10px;">
+            <button class="btn btn-sm btn-outline active" onclick="filterMapMarkers('all', this)">All (30+)</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('spiritual', this)">Temples</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('winery', this)">Wineries</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('nature', this)">Treks</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('heritage', this)">Caves</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('food', this)">Misal</button>
+            <button class="btn btn-sm btn-outline" onclick="filterMapMarkers('hotel', this)">Hotels</button>
+          </div>
+
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" onclick="fitAllMapMarkers()" title="Frame All Landmarks on Map"
+              style="flex:1;"><i class="fa-solid fa-expand"></i> Recenter All</button>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm btn-outline" onclick="zoomInMap()" title="Zoom In"><i
+                  class="fa-solid fa-plus"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="zoomOutMap()" title="Zoom Out"><i
+                  class="fa-solid fa-minus"></i></button>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm btn-outline" onclick="panMap('up')" title="Pan Up"><i
+                  class="fa-solid fa-arrow-up"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="panMap('down')" title="Pan Down"><i
+                  class="fa-solid fa-arrow-down"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="panMap('left')" title="Pan Left"><i
+                  class="fa-solid fa-arrow-left"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="panMap('right')" title="Pan Right"><i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nashik AI Travel Assistant Section -->
+  <section class="section bg-card-dark" id="ai-assistant">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle"><i class="fa-solid fa-robot"></i> SMART TRAVEL BOT</span>
+        <h2 class="section-title">Nashik AI Tour Assistant</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 10px auto;">
+          Ask your personal AI guide for Nashik itineraries, best visiting times, dress code at Trimbakeshwar, or
+          vineyard tour advice.
+        </p>
+      </div>
+
+      <div class="ai-chat-card glass-card">
+        <div class="ai-chat-header">
+          <div class="ai-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h3>Nashik Smart Assistant</h3>
+            <span class="status-online"><i class="fa-solid fa-circle"></i> Online & Ready</span>
+          </div>
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="ai-prompts">
+          <button class="prompt-btn"
+            onclick="sendQuickPrompt('Plan a 1-day spiritual tour of Nashik and Trimbakeshwar')">
+            <i class="fa-solid fa-gopuram"></i> 1-Day Spiritual Tour
+          </button>
+          <button class="prompt-btn"
+            onclick="sendQuickPrompt('What are the top wine tasting spots and vineyard tours in Nashik?')">
+            <i class="fa-solid fa-wine-glass"></i> Sula Vineyard Guide
+          </button>
+          <button class="prompt-btn"
+            onclick="sendQuickPrompt('Where can I get the best authentic Chulivarchi Misal Pav in Nashik?')">
+            <i class="fa-solid fa-bowl-food"></i> Misal Trail Guide
+          </button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('Tell me about Pandavleni Caves history and timings')">
+            <i class="fa-solid fa-landmark"></i> Pandavleni Caves Info
+          </button>
+        </div>
+
+        <!-- Chat History -->
+        <div class="ai-chat-messages" id="ai-chat-messages">
+          <div class="chat-message bot">
+            <div class="msg-bubble">
+              Namaste! 🙏 Welcome to Safar Nashik! I am your AI travel guide. Ask me anything about visiting
+              <strong>Trimbakeshwar Temple</strong>, <strong>Sula Vineyards</strong>, <strong>Pandavleni Caves</strong>,
+              or finding the best <strong>Chulivarchi Misal</strong>!
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="ai-chat-input-wrapper">
+          <input type="text" id="ai-chat-input" placeholder="Ask anything about visiting Nashik..."
+            onkeydown="if(event.key==='Enter') sendChatMessage()">
+          <button class="btn btn-primary" onclick="sendChatMessage()">
+            <i class="fa-solid fa-paper-plane"></i> Send
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audio Guide Narrator Section -->
+  <section class="section" id="audio-tour">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle"><i class="fa-solid fa-headphones"></i> VIRTUAL AUDIO TOUR</span>
+          <h2 class="section-title">Listen to Stories & Legends of Nashik</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Audio Card 1 -->
+        <div class="glass-card audio-card">
+          <div class="audio-card-header">
+            <i class="fa-solid fa-om audio-icon"></i>
+            <div>
+              <h4>Trimbakeshwar & Godavari Origin</h4>
+              <span>Spiritual History • 3 Mins</span>
+            </div>
+          </div>
+          <p>Learn how Sage Gautama brought river Godavari to earth and the sacred legend of the 12th Jyotirlinga at
+            Brahmagiri.</p>
+          <button class="btn btn-outline btn-sm w-100"
+            onclick="playAudioNarration('Trimbakeshwar Temple', 'Trimbakeshwar is one of the 12 sacred Jyotirlingas of Lord Shiva in India, located at the source of the holy Godavari river at the foot of Brahmagiri hill. The temple features a unique three-faced lingam representing Lord Brahma, Lord Vishnu, and Lord Shiva.')">
+            <i class="fa-solid fa-play"></i> Play Audio Narration
+          </button>
+        </div>
+
+        <!-- Audio Card 2 -->
+        <div class="glass-card audio-card">
+          <div class="audio-card-header">
+            <i class="fa-solid fa-wine-bottle audio-icon"></i>
+            <div>
+              <h4>Sula & Nashik Wine Capital</h4>
+              <span>Vineyard Legacy • 2.5 Mins</span>
+            </div>
+          </div>
+          <p>Discover how Nashik transformed into the Wine Capital of India, producing world-class Sauvignon Blanc and
+            Shiraz.</p>
+          <button class="btn btn-outline btn-sm w-100"
+            onclick="playAudioNarration('Sula Vineyards', 'Sula Vineyards is the pioneer of Indian winemaking, established in 1999. Spread across rolling hills near Gangapur Dam, it hosts vineyard tours, wine tasting rooms, luxury resort stays, and the world-renowned SulaFest music festival.')">
+            <i class="fa-solid fa-play"></i> Play Audio Narration
+          </button>
+        </div>
+
+        <!-- Audio Card 3 -->
+        <div class="glass-card audio-card">
+          <div class="audio-card-header">
+            <i class="fa-solid fa-landmark audio-icon"></i>
+            <div>
+              <h4>Pandavleni Buddhist Caves</h4>
+              <span>Ancient Heritage • 3 Mins</span>
+            </div>
+          </div>
+          <p>Explore 24 ancient rock-cut Hinayana Buddhist caves dating back to the 1st century BCE carved on Trivashmi
+            Hill.</p>
+          <button class="btn btn-outline btn-sm w-100"
+            onclick="playAudioNarration('Pandavleni Caves', 'Pandavleni Caves are 24 rock-cut Hinayana Buddhist caves carved into Trivashmi Hill between the 1st century BCE and 3rd century CE. They feature intricate water tanks, stupas, and ancient Brahmi inscriptions.')">
+            <i class="fa-solid fa-play"></i> Play Audio Narration
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transit, Transport & Accommodation Section -->
+  <section class="section bg-card-dark" id="transit-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle"><i class="fa-solid fa-bus"></i> TRAVEL & ACCOMMODATION CONVENIENCE</span>
+          <h2 class="section-title">Nashik Transport, Hotels & Booking Guide</h2>
+          <p style="color: var(--text-secondary); margin-top:6px;">Direct contact numbers, tariffs, official websites &
+            verified call confirmation for travelers.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Transit Guide Card -->
+        <div class="glass-card transit-info-card">
+          <h3><i class="fa-solid fa-route text-gold"></i> Transport & Transit Helplines</h3>
+          <ul class="transit-list">
+            <li>
+              <i class="fa-solid fa-plane"></i>
+              <div style="flex:1;">
+                <strong>Ozar Airport (ISK) — Flight Terminal</strong>
+                <p style="margin-bottom:4px;">15 km from Nashik. Daily commercial flights to Mumbai, Delhi, Pune,
+                  Ahmedabad & Hyderabad.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Ozar Airport (ISK) Desk', '+91 253 230 4000', 'https://www.aai.aero/en/airports/nashik')"><i
+                      class="fa-solid fa-phone"></i> +91 253 230 4000</button>
+                  <a href="https://www.aai.aero/en/airports/nashik" target="_blank" class="btn btn-outline btn-sm"
+                    style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Ozar+Airport+Nashik" target="_blank"
+                    class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-train"></i>
+              <div style="flex:1;">
+                <strong>Nashik Road Railway Station (NK)</strong>
+                <p style="margin-bottom:4px;">Central Railway junction connected 24/7 with express trains across India.
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Nashik Road Railway Station Helpline', '139', 'https://www.indianrail.gov.in/')"><i
+                      class="fa-solid fa-phone"></i> Rail Helpline 139</button>
+                  <a href="https://www.indianrail.gov.in/" target="_blank" class="btn btn-outline btn-sm"
+                    style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Nashik+Road+Railway+Station" target="_blank"
+                    class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-bus"></i>
+              <div style="flex:1;">
+                <strong>CBS & Thakkar Bazaar MSRTC Terminals</strong>
+                <p style="margin-bottom:4px;">Shivneri Volvo & electric buses connecting Pune, Mumbai, Shirdi, Surat &
+                  Aurangabad.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Central Bus Stand (CBS) MSRTC Desk', '1800 22 1250', 'https://msrtc.maharashtra.gov.in/')"><i
+                      class="fa-solid fa-phone"></i> 1800 22 1250 (MSRTC)</button>
+                  <a href="https://msrtc.maharashtra.gov.in/" target="_blank" class="btn btn-outline btn-sm"
+                    style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=CBS+Nashik" target="_blank"
+                    class="btn btn-primary btn-sm"><i class="fa-solid fa-location-arrow"></i> Map</a>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-taxi"></i>
+              <div style="flex:1;">
+                <strong>Citilinc City Electric Bus & Cabs</strong>
+                <p style="margin-bottom:4px;">24/7 Uber/Ola cabs, local auto stand & Citilinc electric city bus network.
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Citilinc Electric City Bus Desk', '+91 253 222 2100', '')"><i
+                      class="fa-solid fa-phone"></i> Citilinc Desk</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hotels & Stay Guide Card -->
+        <div class="glass-card transit-info-card">
+          <h3><i class="fa-solid fa-hotel text-gold"></i> Hotels, Resorts & Direct Bookings</h3>
+          <ul class="transit-list">
+            <li>
+              <i class="fa-solid fa-crown text-gold"></i>
+              <div style="flex:1;">
+                <strong>The Gateway Hotel Ambad (Taj 5-Star)</strong>
+                <p style="margin-bottom:4px;">11-acre luxury Taj resort with spa, pool & fine dining. <br><span
+                    style="color:var(--accent-gold); font-size:0.82rem; font-weight:600;"><i
+                      class="fa-solid fa-tag"></i> Tariff: ₹7,500 – ₹14,000 / Night</span></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('The Gateway Hotel Ambad (Taj)', '+91 253 6692222', 'https://www.tajhotels.com/en-in/gateway/ambad-nashik/')"><i
+                      class="fa-solid fa-phone"></i> Call Hotel</button>
+                  <a href="https://www.tajhotels.com/en-in/gateway/ambad-nashik/" target="_blank"
+                    class="btn btn-outline btn-sm" style="color:#60A5FA; border-color:#60A5FA;"><i
+                      class="fa-solid fa-globe"></i> Website</a>
+                  <button class="btn btn-primary btn-sm" onclick="openBookingModal('The Gateway Hotel Ambad (Taj)')"><i
+                      class="fa-solid fa-bed"></i> Reserve Room</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-star text-gold"></i>
+              <div style="flex:1;">
+                <strong>Express Inn Nashik (4-Star Luxury)</strong>
+                <p style="margin-bottom:4px;">Highway 4-Star hotel at Pathardi Phata with rooftop lounge. <br><span
+                    style="color:var(--accent-gold); font-size:0.82rem; font-weight:600;"><i
+                      class="fa-solid fa-tag"></i> Tariff: ₹4,200 – ₹8,500 / Night</span></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Express Inn Nashik', '+91 253 2227777', 'https://www.expressinnindia.com/')"><i
+                      class="fa-solid fa-phone"></i> Call Hotel</button>
+                  <a href="https://www.expressinnindia.com/" target="_blank" class="btn btn-outline btn-sm"
+                    style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <button class="btn btn-primary btn-sm" onclick="openBookingModal('Express Inn Nashik')"><i
+                      class="fa-solid fa-bed"></i> Reserve Room</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-hotel text-gold"></i>
+              <div style="flex:1;">
+                <strong>Radisson Blu Resort & Spa Nashik</strong>
+                <p style="margin-bottom:4px;">5-Star luxury wellness resort with mountain views. <br><span
+                    style="color:var(--accent-gold); font-size:0.82rem; font-weight:600;"><i
+                      class="fa-solid fa-tag"></i> Tariff: ₹8,000 – ₹16,000 / Night</span></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Radisson Blu Resort Nashik', '+91 253 6649999', 'https://www.radissonhotels.com/en-us/hotels/radisson-blu-resort-nashik')"><i
+                      class="fa-solid fa-phone"></i> Call Hotel</button>
+                  <a href="https://www.radissonhotels.com/en-us/hotels/radisson-blu-resort-nashik" target="_blank"
+                    class="btn btn-outline btn-sm" style="color:#60A5FA; border-color:#60A5FA;"><i
+                      class="fa-solid fa-globe"></i> Website</a>
+                  <button class="btn btn-primary btn-sm" onclick="openBookingModal('Radisson Blu Resort Nashik')"><i
+                      class="fa-solid fa-bed"></i> Reserve Room</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-building text-gold"></i>
+              <div style="flex:1;">
+                <strong>Swiss Traffalgaar & Panchavati Yatri</strong>
+                <p style="margin-bottom:4px;">Boutique City Center stays & budget family pilgrimage rooms. <br><span
+                    style="color:var(--accent-gold); font-size:0.82rem; font-weight:600;"><i
+                      class="fa-solid fa-tag"></i> Tariff: ₹1,200 – ₹3,500 / Night</span></p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <button class="btn btn-outline btn-sm"
+                    onclick="confirmPhoneCall('Hotel Panchavati Yatri / Swiss Traffalgaar', '+91 253 2575771', 'https://hotelpanchavatiyatri.com/')"><i
+                      class="fa-solid fa-phone"></i> Call Desk</button>
+                  <a href="https://hotelpanchavatiyatri.com/" target="_blank" class="btn btn-outline btn-sm"
+                    style="color:#60A5FA; border-color:#60A5FA;"><i class="fa-solid fa-globe"></i> Website</a>
+                  <button class="btn btn-primary btn-sm"
+                    onclick="openBookingModal('Panchavati Yatri / Swiss Traffalgaar')"><i class="fa-solid fa-bed"></i>
+                    Reserve Room</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo">
+          <i class="fa-solid fa-om brand-icon"></i> SAFAR NASHIK
+        </a>
+        <p>The ultimate digital guide to explore Nashik's spiritual heritage, vineyards, ancient caves, and culinary
+          delights.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com" target="_blank" class="social-icon-btn instagram" aria-label="Instagram"
+            title="Instagram Page">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.facebook.com" target="_blank" class="social-icon-btn facebook" aria-label="Facebook"
+            title="Facebook Page">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.youtube.com" target="_blank" class="social-icon-btn youtube" aria-label="YouTube"
+            title="YouTube Channel">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Top Destinations</h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Trimbakeshwar+Temple+Nashik"
+              target="_blank">Trimbakeshwar Temple</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Sula+Vineyards+Nashik" target="_blank">Sula
+              Vineyards</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Pandavleni+Caves+Nashik"
+              target="_blank">Pandavleni Caves</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Ramkund+Nashik" target="_blank">Ramkund Godavari
+              Ghat</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Anjaneri+Hill+Nashik" target="_blank">Anjaneri
+              Hill Trek</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Emergency & Help</h4>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> Police Helpline: 112 / 100</li>
+          <li><i class="fa-solid fa-ambulance"></i> Ambulance: 108</li>
+          <li><i class="fa-solid fa-bus"></i> MSRTC Bus Inquiry: 1800 22 1250</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Tourism Helpdesk: 24/7 Active</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer_copy">&copy; 2026 Safar Nashik Tourist Guide. Built for Nashik City Tourism.</p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('detail-modal')">&times;</button>
+      <div class="modal-header-img-wrapper">
+        <img id="modal-img" src="" alt="" class="modal-img">
+        <span id="modal-category-badge" class="modal-badge">Category</span>
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-title">Spot Title</h2>
+        <p class="modal-location" id="modal-address"><i class="fa-solid fa-location-dot"></i> Address</p>
+        <p class="modal-desc" id="modal-desc">Description</p>
+
+        <!-- Photo Gallery Thumbnail Showcase -->
+        <div class="modal-photo-gallery" id="modal-gallery-wrapper" style="margin-bottom:18px;">
+          <h4
+            style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
+            <i class="fa-solid fa-camera"></i> Related Spot Photo Gallery (Click to view)
+          </h4>
+          <div id="modal-gallery-thumbnails" style="display:flex; gap:10px; overflow-x:auto; padding-bottom:6px;"></div>
+        </div>
+
+        <div class="modal-info-grid">
+          <div class="info-box">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Visiting Hours</strong>
+              <span id="modal-hours">6:00 AM - 9:00 PM</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-star text-gold"></i>
+            <div>
+              <strong>Visitor Rating</strong>
+              <span id="modal-rating">4.8 / 5.0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions" id="modal-actions-container">
+          <a id="modal-gmaps-link" href="#" target="_blank" class="btn btn-primary">
+            <i class="fa-solid fa-diamond-turn-right"></i> Get Directions (Google Maps)
+          </a>
+          <a id="modal-website-link" href="#" target="_blank" class="btn btn-outline"
+            style="color:#60A5FA; border-color:#60A5FA; display:none;">
+            <i class="fa-solid fa-globe"></i> Official Website
+          </a>
+          <button id="modal-audio-btn" class="btn btn-outline" onclick="playModalAudio()">
+            <i class="fa-solid fa-volume-high"></i> Audio Guide
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan Trip Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('booking-modal')">&times;</button>
+      <div class="modal-body" style="padding-top: 30px;">
+        <h2 data-i18n="plan_modal_title"><i class="fa-solid fa-calendar-check text-gold"></i> Plan Your Nashik Trip</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;" data-i18n="plan_modal_desc">
+          Select your dates and spots to generate a custom itinerary or book local guide assistance.
+        </p>
+
+        <form onsubmit="submitTripPlan(event)">
+          <div class="form-group" style="margin-bottom:15px;">
+            <label data-i18n="lbl_full_name">Full Name</label>
+            <input type="text" id="booking-name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group" style="margin-bottom:15px;">
+            <label data-i18n="lbl_mobile_number">Mobile Number / WhatsApp</label>
+            <input type="tel" id="booking-phone" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group" style="margin-bottom:15px;">
+            <label data-i18n="lbl_travel_dates">Travel Dates</label>
+            <input type="date" id="booking-date" class="form-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom:15px;">
+            <label data-i18n="lbl_service_select">Reservation / Tour Service</label>
+            <select id="booking-tour-select" class="form-control">
+              <option>The Gateway Hotel Ambad (Taj 5-Star)</option>
+              <option>Express Inn Nashik (4-Star)</option>
+              <option>Radisson Blu Resort & Spa Nashik</option>
+              <option>Swiss Traffalgaar Luxury Hotel</option>
+              <option>Hotel Panchavati Yatri (Budget Pilgrimage)</option>
+              <option>Grape County Eco Resort</option>
+              <option>Spiritual & Temple Pilgrimage (Trimbakeshwar & Panchavati)</option>
+              <option>Sula Vineyards & Winery Tour</option>
+              <option>Nashik Misal & Food Trail</option>
+              <option>Anjaneri Trek & Nature Adventure</option>
+              <option>Complete 2-Day Nashik Tour</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" style="margin-top:10px;" data-i18n="btn_submit_plan">
+            <i class="fa-solid fa-paper-plane"></i> Confirm & Connect via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call Surety Confirmation Modal -->
+  <div class="modal-overlay" id="call-confirm-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('call-confirm-modal')">&times;</button>
+      <div class="modal-body" style="padding-top: 25px; text-align: center;">
+        <div
+          style="width:60px; height:60px; background:rgba(245,158,11,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto;">
+          <i class="fa-solid fa-shield-halved" style="font-size:1.8rem; color:var(--accent-gold);"></i>
+        </div>
+        <h2 id="call-confirm-title" style="font-size:1.5rem; margin-bottom:6px;" data-i18n="call_modal_title">Call Confirmation</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:15px;" data-i18n="call_modal_desc">
+          You are about to contact the verified helpdesk:
+        </p>
+
+        <div
+          style="background:rgba(255,255,255,0.05); padding:15px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:20px;">
+          <h4 id="call-confirm-name" style="color:var(--text-primary); margin-bottom:6px;">Hotel / Desk Name</h4>
+          <p id="call-confirm-number" style="color:var(--accent-gold); font-size:1.2rem; font-weight:700; margin:0;"><i
+              class="fa-solid fa-phone"></i> +91 XXXXX XXXXX</p>
+          <span style="font-size:0.78rem; color:#10B981; display:block; margin-top:4px;"><i
+              class="fa-solid fa-circle-check"></i> Verified Official Phone Desk</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a id="call-confirm-dial-btn" href="#" class="btn btn-primary w-100" style="padding:12px;" data-i18n="btn_proceed_call">
+            <i class="fa-solid fa-phone"></i> Proceed to Call Phone
+          </a>
+          <a id="call-confirm-web-btn" href="#" target="_blank" class="btn btn-outline w-100"
+            style="color:#60A5FA; border-color:#60A5FA; padding:12px; display:none;">
+            <i class="fa-solid fa-globe"></i> Visit Official Website Online
+          </a>
+          <button class="btn btn-sm btn-outline w-100" onclick="closeModal('call-confirm-modal')" style="opacity:0.8;" data-i18n="btn_cancel">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Main Application Script -->
+  <!-- Floating Scroll Navigation Buttons (Top & Bottom Jump) -->
+  <div class="floating-scroll-controls" id="floating-scroll-controls">
+    <button class="scroll-fab-btn" id="scroll-top-btn" onclick="scrollToTop()" title="Scroll to Top">
+      <i class="fa-solid fa-angles-up"></i>
+    </button>
+    <button class="scroll-fab-btn" id="scroll-bottom-btn" onclick="scrollToBottom()" title="Scroll to Bottom">
+      <i class="fa-solid fa-angles-down"></i>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
